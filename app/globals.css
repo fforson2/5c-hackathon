@@ -1,0 +1,65 @@
+:root {
+  --bg: #e6ebf0;
+  --bg-deep: #d5dde6;
+  --ink: #152033;
+  --ink-muted: #4a5568;
+  --accent: #1f6b5a;
+  --accent-soft: #c8e0d8;
+  --surface: rgba(255, 255, 255, 0.55);
+  --line: rgba(21, 32, 51, 0.12);
+  --danger: #9b2c2c;
+  --ok: #1f6b5a;
+  --font-display: var(--font-syne), "Syne", sans-serif;
+  --font-body: var(--font-plex), "IBM Plex Sans", sans-serif;
+  --space: clamp(1rem, 3vw, 2rem);
+  --measure: 40rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

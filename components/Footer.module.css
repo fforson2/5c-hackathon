@@ -1,0 +1,25 @@
+.footer {
+  padding: var(--space);
+  border-top: 1px solid var(--line);
+}
+
+.inner {
+  max-width: var(--measure);
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  justify-content: space-between;
+  color: var(--ink-muted);
+  font-size: 0.92rem;
+}
+
+.link {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+.link:hover {
+  color: var(--ink);
+}
