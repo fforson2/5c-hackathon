@@ -6,4 +6,5 @@ data/registrations.json
 .DS_Store
 *.log
 .env*
+!.env.example
 !data/.gitkeep

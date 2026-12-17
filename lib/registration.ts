@@ -1,7 +1,3 @@
-import { randomUUID } from "node:crypto";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
-import path from "node:path";
-
 export type Role = "Undergrad" | "Grad" | "Other";
 export type TeamStatus = "Solo" | "Have a team" | "Looking for teammates";
 export type TshirtSize =
@@ -44,8 +40,6 @@ const TSHIRT_SIZES: TshirtSize[] = [
   "XXL",
   "Prefer not to say",
 ];
-
-const DEFAULT_PATH = path.join(process.cwd(), "data", "registrations.json");
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -116,48 +110,4 @@ export function validateRegistration(
   }
 
   return { ok: true, data };
-}
-
-async function readRegistrations(filePath: string): Promise<Registration[]> {
-  try {
-    const raw = await readFile(filePath, "utf8");
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? (parsed as Registration[]) : [];
-  } catch (err) {
-    const code = (err as NodeJS.ErrnoException).code;
-    if (code === "ENOENT") return [];
-    throw err;
-  }
-}
-
-export async function emailExists(
-  email: string,
-  filePath: string = DEFAULT_PATH,
-): Promise<boolean> {
-  const list = await readRegistrations(filePath);
-  const target = email.trim().toLowerCase();
-  return list.some((r) => r.email.toLowerCase() === target);
-}
-
-export async function saveRegistration(
-  data: RegistrationInput,
-  filePath: string = DEFAULT_PATH,
-): Promise<Registration> {
-  await mkdir(path.dirname(filePath), { recursive: true });
-
-  const list = await readRegistrations(filePath);
-  const target = data.email.trim().toLowerCase();
-  if (list.some((r) => r.email.toLowerCase() === target)) {
-    throw new Error("Email is already registered");
-  }
-
-  const registration: Registration = {
-    ...data,
-    id: randomUUID(),
-    createdAt: new Date().toISOString(),
-  };
-
-  list.push(registration);
-  await writeFile(filePath, JSON.stringify(list, null, 2) + "\n", "utf8");
-  return registration;
 }

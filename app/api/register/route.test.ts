@@ -18,12 +18,15 @@ describe("POST /api/register", () => {
   let dir: string;
   let filePath: string;
   let previousPath: string | undefined;
+  let previousDriver: string | undefined;
 
   beforeEach(async () => {
     dir = await mkdtemp(path.join(tmpdir(), "api-reg-"));
     filePath = path.join(dir, "registrations.json");
     previousPath = process.env.REGISTRATIONS_PATH;
     process.env.REGISTRATIONS_PATH = filePath;
+    previousDriver = process.env.STORAGE_DRIVER;
+    process.env.STORAGE_DRIVER = "file";
   });
 
   afterEach(async () => {
@@ -31,6 +34,11 @@ describe("POST /api/register", () => {
       delete process.env.REGISTRATIONS_PATH;
     } else {
       process.env.REGISTRATIONS_PATH = previousPath;
+    }
+    if (previousDriver === undefined) {
+      delete process.env.STORAGE_DRIVER;
+    } else {
+      process.env.STORAGE_DRIVER = previousDriver;
     }
     await rm(dir, { recursive: true, force: true });
   });

@@ -1,11 +1,5 @@
-import {
-  saveRegistration,
-  validateRegistration,
-} from "@/lib/registration";
-
-function storePath(): string | undefined {
-  return process.env.REGISTRATIONS_PATH || undefined;
-}
+import { validateRegistration } from "@/lib/registration";
+import { getStore } from "@/lib/store";
 
 export async function POST(request: Request): Promise<Response> {
   let body: unknown;
@@ -27,11 +21,18 @@ export async function POST(request: Request): Promise<Response> {
   }
 
   try {
-    const registration = await saveRegistration(
-      validated.data,
-      storePath(),
+    const result = await getStore().save(validated.data);
+    if (!result.ok) {
+      // Status codes (409 here, generic 500 below) are reworked in Step 3.
+      return Response.json(
+        { ok: false, error: "Email is already registered" },
+        { status: 400 },
+      );
+    }
+    return Response.json(
+      { ok: true, registration: result.registration },
+      { status: 201 },
     );
-    return Response.json({ ok: true, registration }, { status: 201 });
   } catch (err) {
     const message =
       err instanceof Error ? err.message : "Unable to save registration";

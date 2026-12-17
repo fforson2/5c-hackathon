@@ -6,9 +6,11 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:supabase": "SUPABASE_INTEGRATION=1 vitest run lib/store/supabase.integration.test.ts"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.120.1",
     "next": "^15.1.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
